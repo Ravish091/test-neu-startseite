@@ -1,0 +1,622 @@
+/* ALAB Premium Styles - Hero Image Holder & FAQ Animations */
+
+/* Hero Image Holder (replaces 3D cube) */
+.slide-image-holder {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 400px;
+    height: 450px;
+    perspective: 1500px;
+}
+
+.image-frame-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--blue) 100%);
+    padding: 3px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease-out);
+    animation: float-3d 6s ease-in-out infinite;
+}
+
+@keyframes float-3d {
+    0%, 100% { transform: translateY(0) rotateY(-5deg) rotateX(2deg); }
+    50% { transform: translateY(-20px) rotateY(5deg) rotateX(-2deg); }
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 27px;
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(15, 37, 51, 0.95) 0%, transparent 100%);
+    padding: 30px;
+    transform: translateY(100%);
+    transition: transform 0.4s var(--ease-out);
+}
+
+.slide-image-holder:hover .image-overlay {
+    transform: translateY(0);
+}
+
+.overlay-content {
+    color: white;
+}
+
+.overlay-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.overlay-text {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.floating-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 24px;
+    color: var(--gold);
+    opacity: 0.3;
+    animation: float-icon 10s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-icon:nth-child(2) {
+    top: 70%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.floating-icon:nth-child(3) {
+    bottom: 10%;
+    left: 50%;
+    animation-delay: 4s;
+}
+
+@keyframes float-icon {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+        opacity: 0.6;
+    }
+}
+
+/* Premium FAQ Animations */
+.faq-item {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: all 0.4s var(--ease-out);
+    position: relative;
+}
+
+.faq-item::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--gold), var(--blue), var(--green));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.faq-item:hover::before {
+    opacity: 1;
+}
+
+.faq-question {
+    padding: 25px 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.faq-number {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: white;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.faq-question h3 {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+}
+
+.faq-icon {
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.icon-plus,
+.icon-minus {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.icon-plus::before,
+.icon-plus::after,
+.icon-minus::before {
+    content: "";
+    position: absolute;
+    background: var(--gold);
+    transition: all 0.3s ease;
+}
+
+.icon-plus::before,
+.icon-minus::before {
+    width: 20px;
+    height: 3px;
+}
+
+.icon-plus::after {
+    width: 3px;
+    height: 20px;
+}
+
+.faq-item.active .icon-plus {
+    transform: rotate(45deg);
+    opacity: 0;
+}
+
+.faq-item.active .icon-minus {
+    opacity: 1;
+}
+
+.faq-item:not(.active) .icon-minus {
+    opacity: 0;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s var(--ease-out);
+    position: relative;
+}
+
+.faq-answer p {
+    padding: 0 30px 25px 90px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.answer-decoration {
+    position: absolute;
+    left: 30px;
+    top: 0;
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transform: scaleX(0);
+    transition: all 0.4s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 300px;
+}
+
+.faq-item.active .answer-decoration {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.faq-item.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.03), rgba(91, 141, 239, 0.03));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* Hero Content Section (Abschnitt 2) */
+.hero-content-section {
+    padding: 100px 0;
+    background: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.media-frame-premium {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.4s ease;
+}
+
+.media-frame-premium:hover {
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+.main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.media-overlay-premium {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.overlay-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tab-btn-3d {
+    flex: 1;
+    padding: 12px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+.tab-btn-3d:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.tab-btn-3d.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-color: transparent;
+    color: white;
+}
+
+.tab-btn-3d span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tab-content-3d {
+    display: none;
+    animation: tabFadeIn 0.5s ease;
+}
+
+.tab-content-3d.active {
+    display: block;
+}
+
+@keyframes tabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-content-3d h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.tab-content-3d p {
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.tab-link:hover {
+    gap: 12px;
+    color: var(--gold-dark);
+}
+
+/* Animated Badges and Chips */
+.animated-badge {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 20px 10px rgba(212, 175, 55, 0.2);
+    }
+}
+
+.feature-chip {
+    animation: chip-slide 0.5s ease forwards;
+    opacity: 0;
+}
+
+.feature-chip:nth-child(1) { animation-delay: 0.1s; }
+.feature-chip:nth-child(2) { animation-delay: 0.2s; }
+.feature-chip:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes chip-slide {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+}
+
+/* Magnetic Button Effect */
+.magnetic-btn {
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+/* CTA Section with Laser Buttons */
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, rgba(244, 246, 251, 1) 0%, rgba(232, 236, 243, 1) 100%);
+}
+
+.cta-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.cta-card-premium {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.cta-card-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.pill-btn-laser {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 30px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.laser-border {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    pointer-events: none;
+}
+
+.laser-rect {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: laser-draw 3s linear infinite;
+}
+
+@keyframes laser-draw {
+    to {
+        stroke-dashoffset: -100;
+    }
+}
+
+.pill-btn-laser:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.confidence-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.fact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.fact-item i {
+    font-size: 20px;
+    color: var(--green);
+}
+
+/* Animations for Icons */
+.animated-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.animated-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.animated-check {
+    animation: check-mark 1s ease forwards;
+}
+
+@keyframes check-mark {
+    0% { transform: scale(0) rotate(-45deg); }
+    50% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.animated-rotate {
+    animation: rotate-3d 4s linear infinite;
+}
+
+@keyframes rotate-3d {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+.animated-flow {
+    animation: flow 3s ease-in-out infinite;
+}
+
+@keyframes flow {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+/* Particle Canvas */
+#particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slide-image-holder {
+        display: none;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .cta-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .confidence-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .faq-question {
+        padding: 20px;
+    }
+    
+    .faq-answer p {
+        padding-left: 20px;
+    }
+}
